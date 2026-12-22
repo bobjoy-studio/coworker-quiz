@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Coworker Do You Have? — Free 2-Minute Quiz</title>
+  <meta name="description" content="Which Coworker Do You Have? 12 cute office characters. 2 minutes. Zero HR drama. Take the free quiz to meet the coworker you're dealing with — danger rating, hidden motivation, and one rule that saves your Tuesday.">
+  <meta name="theme-color" content="#FAF8F4">
+  <meta property="og:title" content="Which Coworker Do You Have?">
+  <meta property="og:description" content="Which coworker is ruining your Tuesday? 12 cute office characters. 2 minutes. Zero HR drama. Take the free break-time quiz, meet your character, and grab a share card.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="landing">
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button type="button" class="brand" id="brandBtn" aria-label="Back to the start">
+        <span class="brand-mark" aria-hidden="true"><img src="characters/credit-thief.png" alt="" width="512" height="512"></span>
+        <span class="brand-name">Which Coworker Do You Have?</span>
+      </button>
+      <button type="button" class="link-btn header-link" id="browseTopBtn">All 12 types</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============================== LANDING ============================== -->
+    <section id="screen-landing" class="screen screen--landing" aria-labelledby="landingTitle">
+      <div class="wrap">
+        <div class="hero">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Free break-time quiz · 12 questions · 2 minutes · no sign-up</p>
+          <h1 class="display hero-title" id="landingTitle">Which <span class="ink-coral">coworker</span> is ruining your Tuesday?</h1>
+          <p class="hero-lede">12 cute office characters. 2 minutes. Zero HR drama.<br>Answer 12 quick questions, meet the coworker ruining your Tuesday, and grab a share card for the group chat.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary btn--lg" id="startBtn">Take the quiz <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn--ghost btn--lg" id="browseLandingBtn">Browse all 12 types</button>
+          </div>
+          <p class="hero-note">No account. No email. Nothing you answer leaves your browser.</p>
+        </div>
+
+        <div class="landing-section">
+          <div class="section-head">
+            <h2 class="section-title display">Meet the 12 characters</h2>
+            <p class="section-sub">Tap any character to see the tell, the classic quote, and the one rule that saves your Tuesday.</p>
+          </div>
+          <div id="typeGrid" class="type-grid" aria-label="The 12 coworker characters"></div>
+        </div>
+
+        <div class="landing-section how">
+          <div class="section-head">
+            <h2 class="section-title display">How it works</h2>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3 class="step-title">Answer 12 questions</h3>
+              <p>About the coworker you're actually dealing with right now. Be honest — the quiz already knows.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3 class="step-title">Meet your character</h3>
+              <p>Your character, a (very scientific) danger rating, trait profile, hidden motivation, and one free golden rule — plus a face to put on that Tuesday meeting.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3 class="step-title">Take it to the group chat</h3>
+              <p>Download a 1080×1080 share card for the group chat — and grab the $4.99 Coworker Pocket Guide for 36 polite lines that actually work.</p>
+            </li>
+          </ol>
+        </div>
+
+        <p class="disclaimer landing-disclaimer">For reflection, laughs, and workplace communication — not psychological diagnosis, HR, or legal advice.</p>
+      </div>
+    </section>
+
+    <!-- ================================ QUIZ ================================ -->
+    <section id="screen-quiz" class="screen screen--quiz" aria-labelledby="quizQuestion" hidden>
+      <div class="wrap">
+        <div class="quiz-shell">
+          <div class="quiz-top">
+            <button type="button" class="back-btn" id="quizBackBtn" aria-label="Go back to the previous question"><span aria-hidden="true">←</span> Back</button>
+            <span class="quiz-counter" id="quizCounter">Question 1 of 12</span>
+            <span class="quiz-percent" id="quizPercent">8%</span>
+          </div>
+          <div class="progress-track" id="quizProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Quiz progress">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+          <p class="quiz-kicker" id="quizKicker">Monday, 9:04 AM</p>
+          <h2 class="quiz-question display" id="quizQuestion">Question</h2>
+          <div class="options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+          <p class="quiz-hint">Tap an answer to continue — gut feeling counts. <span class="kbd-hint">Keys 1–4 work too.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== RESULT =============================== -->
+    <section id="screen-result" class="screen screen--result" aria-labelledby="resultName" hidden>
+      <div class="wrap">
+        <div class="result-card" id="resultCard">
+          <div class="result-hero">
+            <p class="eyebrow eyebrow--light"><span class="eyebrow-dot" aria-hidden="true"></span>Your coworker type</p>
+            <div class="result-title-row">
+              <div class="result-portrait" id="resultPortrait" aria-hidden="true">
+                <img id="resultPortraitImg" src="characters/credit-thief.png" alt="" width="512" height="512" decoding="async">
+              </div>
+              <div class="result-title-text">
+                <h1 class="display result-name" id="resultName">The Credit Thief</h1>
+                <p class="result-tagline" id="resultTagline">Your idea. Their slide deck.</p>
+              </div>
+            </div>
+            <blockquote class="result-quote" id="resultQuote">“…”</blockquote>
+          </div>
+
+          <div class="result-body">
+            <div class="danger-row">
+              <span class="label">Danger rating</span>
+              <div class="danger-dots" id="resultDangerDots" aria-hidden="true"></div>
+              <span class="danger-text" id="resultDangerText">4 / 5 · Proceed with receipts</span>
+            </div>
+
+            <div class="traits" id="resultTraits" aria-label="Trait profile"></div>
+
+            <div class="info-grid">
+              <div class="info-card">
+                <span class="label">Hidden motivation</span>
+                <p id="resultMotivation"></p>
+              </div>
+              <div class="info-card">
+                <span class="label">Biggest trigger</span>
+                <p id="resultTrigger"></p>
+              </div>
+            </div>
+
+            <div class="golden">
+              <span class="label label--accent">Your free golden rule</span>
+              <p id="resultGolden"></p>
+            </div>
+
+            <div class="secondary" id="resultSecondary">
+              <span class="char-thumb char-thumb--sm" id="secondaryBadge" aria-hidden="true">
+                <img id="secondaryBadgeImg" src="characters/micromanager.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+              </span>
+              <div class="secondary-text">
+                <span class="label">Close second · <span id="secondaryPct">62%</span> match</span>
+                <p><strong id="secondaryName">The Micromanager</strong> — <span id="secondaryTagline">Just checking in. And in. And in again.</span></p>
+              </div>
+            </div>
+
+            <div class="cta" id="resultCta">
+              <p class="eyebrow eyebrow--onDark"><span class="eyebrow-dot" aria-hidden="true"></span>Your Coworker Pocket Guide · $4.99</p>
+              <h3 class="display cta-title" id="ctaTitle">The Credit Thief on your team? Here's exactly what to say.</h3>
+              <p class="cta-copy" id="ctaCopy"></p>
+              <ul class="cta-list">
+                <li>12 one-page playbooks</li>
+                <li>36 copy-paste scripts</li>
+                <li>5 paper-trail templates</li>
+                <li>1 printable desk cheat sheet</li>
+              </ul>
+              <p class="cta-meta">20-page PDF · 36 scripts · bonus AI rewrite prompt</p>
+              <a class="btn btn--coral btn--lg btn--wide" id="kitLink" href="#" target="_blank" rel="noopener">Get Your Coworker Pocket Guide — <span id="kitPrice">$4.99</span> <span aria-hidden="true">→</span></a>
+              <p class="cta-sub">Instant PDF download · One-time payment · Yours to keep</p>
+            </div>
+
+            <div class="share-row">
+              <button type="button" class="btn btn--dark" id="downloadCardBtn">Download Share Card (PNG)</button>
+              <button type="button" class="btn btn--ghost" id="copyShareBtn">Copy Share Text</button>
+              <button type="button" class="btn btn--ghost" id="retakeBtn">Retake quiz</button>
+            </div>
+            <div class="result-links">
+              <button type="button" class="link-btn" id="browseResultBtn">Browse all 12 types →</button>
+              <button type="button" class="link-btn" id="backToLandingBtn">Back to start</button>
+            </div>
+            <p class="disclaimer">For reflection, laughs, and workplace communication — not psychological diagnosis, HR, or legal advice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Which Coworker Do You Have?</strong> — free, no account, no cookies, no tracking.</p>
+      <p class="footer-small">For reflection, laughs, and workplace communication — not psychological diagnosis, HR, or legal advice.</p>
+    </div>
+  </footer>
+
+  <!-- ============================ ALL 12 MODAL ============================ -->
+  <div id="typesModal" class="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The 12 characters</p>
+          <h2 class="display modal-title" id="modalTitle">Which coworker do you have? Meet the cast.</h2>
+        </div>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalGrid" class="modal-grid"></div>
+        <p class="disclaimer modal-disclaimer">For reflection, laughs, and workplace communication — not psychological diagnosis, HR, or legal advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="shareCanvas" width="1080" height="1080" hidden></canvas>
+
+  <script src="config.js"></script>
+  <script src="archetypes.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
