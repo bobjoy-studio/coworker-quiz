@@ -913,13 +913,25 @@
     }
   }
 
+  /* Native share sheet on phones/tablets; a mouse-driven desktop gets the
+     copy-link fallback so the click always leaves visible feedback. */
+  function prefersNativeShare() {
+    if (typeof navigator.share !== 'function') return false;
+    if (window.matchMedia) {
+      try {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
+      } catch (e) { /* ignore */ }
+    }
+    return true;
+  }
+
   function shareWithFriend() {
     var arch = currentArch();
     if (!arch) return;
     var url = quizUrl();
     var text = 'I got ' + arch.name + ' on Which Coworker Is Ruining Your Tuesday? Which one is on your team?';
     var btn = $('friendShareBtn');
-    if (typeof navigator.share === 'function') {
+    if (prefersNativeShare()) {
       var p = null;
       try {
         p = navigator.share({ title: 'Which Coworker Is Ruining Your Tuesday?', text: text, url: url });
