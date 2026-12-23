@@ -177,6 +177,12 @@
   /* Small, friendly progress moods under the question counter. */
   var QUIZ_MOODS = ['warming up', 'getting good', 'almost there', 'last stretch'];
 
+  /* Locked-teaser dummy lines: deliberately NOT the paid Script 2 / Script 3
+     text — the real Email + Live meeting lines live only in the $4.99 guide. */
+  var LOCKED_DUMMY_EMAIL = 'Hi [Name] — quick note for the record so we are aligned on what happens next…';
+  var LOCKED_DUMMY_MEETING = 'Before we move on — one quick flag for the record, and a time that works for me…';
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
+
   var state = {
     qIndex: 0,
     answers: [],
@@ -477,6 +483,31 @@
     $('ctaCopy').innerHTML = 'Inside your pocket guide: <em>' + esc(arch.paidTeaser) + '</em> Plus three polite lines to copy (Slack, email, live meeting), 3 do’s, 3 don’ts, and early warning signs — and the same for all 12 characters.';
     $('kitLink').href = CFG.GUMROAD_URL || '#';
     $('kitPrice').textContent = CFG.PRICE_LABEL || '$4.99';
+
+    /* Free polite-line preview: the real Script 1 + 2 locked teaser rows */
+    $('previewTitle').textContent = 'Your free polite line for ' + arch.name;
+    $('previewLine').textContent = arch.previewLine || '';
+    $('previewChannel').textContent = (arch.previewChannel || 'Slack / Teams DM') + ' · Fill in the [brackets] and send it as-is.';
+    var locked = arch.lockedTeasers || [];
+    var lockedHtml = '';
+    for (var li = 0; li < 2; li++) {
+      var lockedRow = locked[li] || { channel: '', label: '' };
+      lockedHtml += '<div class="locked-row">' +
+        '<span class="locked-icon" aria-hidden="true">' + LOCK_SVG + '</span>' +
+        '<div class="locked-text">' +
+          '<span class="locked-tag">LOCKED · SCRIPT ' + (li + 2) + ' · ' + esc(String(lockedRow.channel || '').toUpperCase()) + '</span>' +
+          '<span class="locked-label">' + esc(lockedRow.label || '') + '</span>' +
+          '<span class="locked-dummy" aria-hidden="true">' + esc(li === 0 ? LOCKED_DUMMY_EMAIL : LOCKED_DUMMY_MEETING) + '</span>' +
+        '</div>' +
+      '</div>';
+    }
+    $('lockedRows').innerHTML = lockedHtml;
+
+    $('copyLineBtn').textContent = 'Copy line';
+    $('copyLineBtn').classList.remove('is-copied');
+    $('friendShareBtn').textContent = 'Send to a friend';
+    $('friendShareBtn').classList.remove('is-copied');
+    $('shareXBtn').href = xIntentUrl(arch);
 
     document.title = arch.name + ' — Which Coworker Do You Have?';
 
@@ -816,6 +847,95 @@
     }
   }
 
+  /* ------------------------- free line + share loop ---------------------- */
+
+  function currentArch() {
+    if (!state.result) return null;
+    return BY_ID[state.result.primaryId] || null;
+  }
+
+  function quizUrl() {
+    return String(CFG.SITE_URL || '').trim();
+  }
+
+  function flashButton(btn, original, flashLabel) {
+    if (!btn) return;
+    btn.textContent = flashLabel;
+    btn.classList.add('is-copied');
+    if (btn._flashTimer) window.clearTimeout(btn._flashTimer);
+    btn._flashTimer = window.setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  function copyPoliteLine() {
+    var arch = currentArch();
+    if (!arch) return;
+    var text = arch.previewLine || '';
+    var btn = $('copyLineBtn');
+    var done = function () {
+      flashButton(btn, 'Copy line', 'Copied!');
+      showToast('Polite line copied — paste it in Slack.');
+    };
+    var fail = function () {
+      if (legacyCopy(text)) done();
+      else showToast('Copy failed — select and copy the line manually.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function xShareText(arch) {
+    return 'I got ' + arch.name + ' on Which Coworker Is Ruining Your Tuesday? Which one is on your team? ' + quizUrl();
+  }
+
+  function xIntentUrl(arch) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(xShareText(arch));
+  }
+
+  function copyQuizLink(btn, url) {
+    var done = function () {
+      flashButton(btn, 'Send to a friend', 'Link copied!');
+      showToast('Link copied! Paste it anywhere.');
+    };
+    var fail = function () {
+      if (legacyCopy(url)) done();
+      else showToast('Copy failed — copy ' + url);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function shareWithFriend() {
+    var arch = currentArch();
+    if (!arch) return;
+    var url = quizUrl();
+    var text = 'I got ' + arch.name + ' on Which Coworker Is Ruining Your Tuesday? Which one is on your team?';
+    var btn = $('friendShareBtn');
+    if (typeof navigator.share === 'function') {
+      var p = null;
+      try {
+        p = navigator.share({ title: 'Which Coworker Is Ruining Your Tuesday?', text: text, url: url });
+      } catch (e) { p = null; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {}, function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyQuizLink(btn, url);
+        });
+        return;
+      }
+      if (p) return;
+    }
+    copyQuizLink(btn, url);
+  }
+
   /* ------------------------------- events ------------------------------- */
 
   function bindEvents() {
@@ -843,6 +963,8 @@
 
     $('downloadCardBtn').addEventListener('click', downloadShareCard);
     $('copyShareBtn').addEventListener('click', copyShareText);
+    $('copyLineBtn').addEventListener('click', copyPoliteLine);
+    $('friendShareBtn').addEventListener('click', shareWithFriend);
 
     $('brandBtn').addEventListener('click', function () { showScreen('landing'); });
     $('backToLandingBtn').addEventListener('click', function () { showScreen('landing'); });

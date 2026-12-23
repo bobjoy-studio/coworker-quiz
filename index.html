@@ -148,6 +148,21 @@
               </div>
             </div>
 
+            <!-- Free polite-line preview: 1 of 3 real scripts, 2 locked teasers -->
+            <section class="preview" id="freePreview" aria-labelledby="previewTitle">
+              <div class="preview-head">
+                <p class="eyebrow eyebrow--accent"><span class="eyebrow-dot" aria-hidden="true"></span>FREE PREVIEW · 1 OF 3 POLITE LINES</p>
+                <h3 class="display preview-title" id="previewTitle">Your free polite line for The Credit Thief</h3>
+                <p class="preview-sub" id="previewChannel">Slack / Teams DM · Fill in the [brackets] and send it as-is.</p>
+              </div>
+              <div class="preview-quote-wrap">
+                <blockquote class="preview-quote" id="previewLine">“…”</blockquote>
+                <button type="button" class="btn btn--ghost preview-copy-btn" id="copyLineBtn">Copy line</button>
+              </div>
+              <div class="preview-locked" id="lockedRows" aria-label="2 more polite lines, locked in the paid guide"></div>
+              <p class="preview-foot">The other 2 lines for this type (Email + Live meeting) — and all 36 lines across the 12 characters — are inside the guide below.</p>
+            </section>
+
             <div class="cta" id="resultCta">
               <p class="eyebrow eyebrow--onDark"><span class="eyebrow-dot" aria-hidden="true"></span>Your Coworker Pocket Guide · $4.99</p>
               <h3 class="display cta-title" id="ctaTitle">The Credit Thief on your team? Here's exactly what to say.</h3>
@@ -159,14 +174,22 @@
                 <li>1 printable desk cheat sheet</li>
               </ul>
               <p class="cta-meta">20-page PDF · 36 scripts · bonus AI rewrite prompt</p>
+              <p class="cta-value" id="ctaValue">Unlock all 36 lines + 5 email templates ($4.99)</p>
               <a class="btn btn--coral btn--lg btn--wide" id="kitLink" href="#" target="_blank" rel="noopener">Get Your Coworker Pocket Guide — <span id="kitPrice">$4.99</span> <span aria-hidden="true">→</span></a>
               <p class="cta-sub">Instant PDF download · One-time payment · Yours to keep</p>
             </div>
 
-            <div class="share-row">
-              <button type="button" class="btn btn--dark" id="downloadCardBtn">Download Share Card (PNG)</button>
-              <button type="button" class="btn btn--ghost" id="copyShareBtn">Copy Share Text</button>
-              <button type="button" class="btn btn--ghost" id="retakeBtn">Retake quiz</button>
+            <div class="share-loop" id="shareLoop">
+              <p class="label">Pass it on</p>
+              <div class="share-loop-row">
+                <button type="button" class="btn btn--dark" id="friendShareBtn">Send to a friend</button>
+                <a class="btn btn--ghost" id="shareXBtn" href="#" target="_blank" rel="noopener">Post on X</a>
+              </div>
+              <div class="share-row">
+                <button type="button" class="btn btn--ghost" id="downloadCardBtn">Download Share Card (PNG)</button>
+                <button type="button" class="btn btn--ghost" id="copyShareBtn">Copy Share Text</button>
+                <button type="button" class="btn btn--ghost" id="retakeBtn">Retake quiz</button>
+              </div>
             </div>
             <div class="result-links">
               <button type="button" class="link-btn" id="browseResultBtn">Browse all 12 types →</button>
